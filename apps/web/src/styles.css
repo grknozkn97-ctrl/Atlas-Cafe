@@ -92,11 +92,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13.5px; }
 .open-state { display: inline-flex; align-items: center; gap: 7px; font-weight: 650; color: var(--muted); }
 .open-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #b9b09d; }
+.open-state[data-open='false'] { color: #c0392b; }
+.open-state[data-open='false']::before { background: #d9453a; box-shadow: 0 0 0 3px rgba(217, 69, 58, 0.18); }
 .open-state[data-open='true'] { color: var(--green); }
 .open-state[data-open='true']::before { background: #3f9a5b; box-shadow: 0 0 0 3px rgba(63, 154, 91, 0.18); }
 .stars { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 700; text-decoration: none; }
 .stars svg { width: 14px; height: 14px; fill: var(--brass); }
 .stars span { color: var(--muted); font-weight: 500; }
+.holiday-note { margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(217, 69, 58, 0.16); color: #ffb3a8; font-weight: 600; font-size: 13.5px; max-width: 320px; }
 .hours { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; font-size: 14px; color: #d8d2c2; max-width: 320px; }
 .hours .today { color: #fff; font-weight: 700; }
 
@@ -536,6 +539,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :is([data-theme='halloween'], [data-theme='newyear']) .tag.out { background: #2b241e; }
 :is([data-theme='halloween'], [data-theme='newyear']) .tag.nick { background: rgba(232, 118, 44, 0.16); color: #ffb36b; }
 :is([data-theme='halloween'], [data-theme='newyear']) .tag.nick.big { font-size: 13.5px; padding: 4px 10px; margin-top: 10px; width: fit-content; }
+:is([data-theme='halloween'], [data-theme='newyear']) .open-state[data-open='false'] { color: #ff8a7a; }
+:is([data-theme='halloween'], [data-theme='newyear']) .open-state[data-open='false']::before { background: #ff6f5e; box-shadow: 0 0 0 3px rgba(255, 111, 94, 0.2); }
 :is([data-theme='halloween'], [data-theme='newyear']) .open-state[data-open='true'] { color: #9ad874; }
 :is([data-theme='halloween'], [data-theme='newyear']) .open-state[data-open='true']::before { background: #9ad874; box-shadow: 0 0 0 3px rgba(154, 216, 116, 0.18); }
 :is([data-theme='halloween'], [data-theme='newyear']) .listbar { background: var(--green); color: #1a0f06; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); }

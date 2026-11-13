@@ -144,7 +144,7 @@ export default function Mascot({ suppressed }) {
                 animate={{ y: phase === 'peek' ? 22 : 0 }}
                 transition={reduce ? { duration: 0.01 } : { type: 'spring', stiffness: 300, damping: 20 }}
               >
-                <Bean talking={phase === 'talk'} reduce={reduce} />
+                {isNewYear ? <Santa talking={phase === 'talk'} reduce={reduce} /> : <Bean talking={phase === 'talk'} reduce={reduce} />}
               </motion.span>
             </span>
             {isHalloween ? <Cauldron /> : isNewYear ? <SnowCup /> : <Cup />}
@@ -200,6 +200,75 @@ function Cauldron() {
       <circle cx="30" cy="5" r="2.2" fill="#a8e88a" opacity="0.9" />
       <circle cx="60" cy="4" r="1.6" fill="#a8e88a" opacity="0.85" />
       <circle cx="68" cy="6" r="1.1" fill="#a8e88a" opacity="0.8" />
+    </svg>
+  );
+}
+
+// New Year: Santa sits in the cup instead of the coffee bean.
+function Santa({ talking, reduce }) {
+  const [blink, setBlink] = useState(false);
+  useEffect(() => {
+    if (reduce) return undefined;
+    const id = setInterval(() => { setBlink(true); setTimeout(() => setBlink(false), 140); }, 3800);
+    return () => clearInterval(id);
+  }, [reduce]);
+  const breathe = reduce ? {} : { scaleY: [1, 1.02, 1], transition: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } };
+  const wave = reduce ? {} : { rotate: talking ? [0, -18, 0] : [0, -6, 0], transition: { duration: talking ? 1.1 : 3, repeat: Infinity, ease: 'easeInOut' } };
+
+  return (
+    <svg viewBox="0 0 100 118" role="img" aria-hidden="true">
+      <ellipse cx="50" cy="113" rx="22" ry="3.5" fill="rgba(0,0,0,0.25)" />
+      {/* boots */}
+      <ellipse cx="41" cy="108" rx="7.5" ry="4.2" fill="#1d1612" />
+      <ellipse cx="59" cy="108" rx="7.5" ry="4.2" fill="#1d1612" />
+      {/* waving arm (behind the body) */}
+      <motion.g animate={wave} style={{ transformOrigin: '68px 70px' }}>
+        <path d="M68 70 C 76 62, 82 52, 84 44" stroke="#c8312e" strokeWidth="8" fill="none" strokeLinecap="round" />
+        <path d="M80 48 C 83 45, 86 43, 86 42" stroke="#fffaf0" strokeWidth="8" fill="none" strokeLinecap="round" />
+        <circle cx="86" cy="39" r="5" fill="#f1c7a5" />
+      </motion.g>
+      <motion.g animate={breathe} style={{ transformOrigin: '50px 106px' }}>
+        {/* coat */}
+        <path d="M30 70 C 26 90, 28 100, 32 104 H 68 C 72 100, 74 90, 70 70 C 64 62, 36 62, 30 70 Z" fill="#c8312e" />
+        <path d="M30 104 H 70 V 108 C 60 111, 40 111, 30 108 Z" fill="#fffaf0" />
+        <rect x="29" y="86" width="42" height="5" rx="2" fill="#2a1a0e" />
+        <rect x="47" y="85" width="6" height="7" rx="1.2" fill="#f2cf63" />
+        <path d="M50 70 V 85" stroke="#fffaf0" strokeWidth="4" strokeLinecap="round" />
+        {/* other arm */}
+        <path d="M32 72 C 24 78, 22 86, 24 92" stroke="#c8312e" strokeWidth="8" fill="none" strokeLinecap="round" />
+        <circle cx="24" cy="95" r="5" fill="#fffaf0" />
+        {/* head */}
+        <circle cx="50" cy="56" r="16" fill="#f1c7a5" />
+        {/* beard */}
+        <path d="M34 58 C 33 76, 44 84, 50 84 C 56 84, 67 76, 66 58 C 62 66, 56 66, 50 64 C 44 66, 38 66, 34 58 Z" fill="#fffaf0" />
+        <path d="M43 62 C 46 60, 54 60, 57 62" stroke="#e8e0d0" strokeWidth="1.2" fill="none" />
+        {/* moustache + mouth */}
+        {talking ? <ellipse cx="50" cy="63" rx="3.5" ry="3" fill="#7a2a22" /> : null}
+        <path d="M41 61 C 45 57, 49 59, 50 61 C 51 59, 55 57, 59 61 C 56 64, 52 64, 50 62 C 48 64, 44 64, 41 61 Z" fill="#fffaf0" />
+        {/* nose + cheeks */}
+        <circle cx="50" cy="57" r="3.4" fill="#e6a68a" />
+        <circle cx="40" cy="58" r="3.4" fill="#e89c88" opacity="0.5" />
+        <circle cx="60" cy="58" r="3.4" fill="#e89c88" opacity="0.5" />
+        {/* eyes */}
+        {blink ? (
+          <>
+            <path d="M40.5 52 h6" stroke="#14100c" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M53.5 52 h6" stroke="#14100c" strokeWidth="2.2" strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            <ellipse cx="43.5" cy="52" rx="2.6" ry="3.2" fill="#14100c" />
+            <ellipse cx="56.5" cy="52" rx="2.6" ry="3.2" fill="#14100c" />
+            <circle cx="44.4" cy="50.8" r="1" fill="#fff" />
+            <circle cx="57.4" cy="50.8" r="1" fill="#fff" />
+          </>
+        )}
+        <path d="M39 47 q4 -2.5 8 -0.5 M53 46.5 q4 -2 8 0.5" stroke="#fffaf0" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        {/* hat */}
+        <path d="M33 46 C 35 28, 52 22, 66 30 C 74 35, 80 44, 82 52 C 76 46, 70 42, 68 44 L 70 47 Z" fill="#c8312e" />
+        <path d="M31 46.5 C 42 40, 60 39, 69 46.5 L 68 52 C 59 47, 41 47, 32 52 Z" fill="#fffaf0" />
+        <circle cx="83" cy="53" r="5" fill="#fffaf0" />
+      </motion.g>
     </svg>
   );
 }
@@ -293,14 +362,6 @@ function Bean({ talking, reduce }) {
           )}
         </g>
       </motion.g>
-      {/* New Year: a Santa hat, tip drooping to the side */}
-      {isNewYear && (
-        <motion.g animate={breathe} style={{ transformOrigin: '50px 106px' }}>
-          <path d="M31 55 C 33 40, 50 34, 64 40 C 72 44, 78 52, 80 60 C 74 54, 68 50, 66 52 L 69 55 Z" fill="#c8312e" />
-          <path d="M29 55.5 C 40 49, 60 48, 71 55.5 L 70 61 C 60 55, 40 55, 30 61 Z" fill="#fffaf0" />
-          <circle cx="81" cy="61" r="5" fill="#fffaf0" />
-        </motion.g>
-      )}
     </svg>
   );
 }

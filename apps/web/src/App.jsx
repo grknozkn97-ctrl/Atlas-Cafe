@@ -7,6 +7,8 @@ import Top from '@/components/Top.jsx';
 import Deals from '@/components/Deals.jsx';
 import { THEME } from '@/data/theme.js';
 import { featureFirst } from '@/data/season.js';
+
+const SHOW_DEALS = false;
 import { SeasonBackdrop } from '@/components/Seasonal.jsx';
 import { CatNav, MenuList, scrollToId } from '@/components/Menu.jsx';
 import ProductSheet, { DealSheet } from '@/components/ProductSheet.jsx';
@@ -101,7 +103,8 @@ function Page() {
         hiddenCount={hiddenCount}
         clearFilter={() => setHidden([])}
       />
-      {!query && <Deals onOpen={openDeal} specials={specials} onOpenItem={openItem} />}
+      {/* Deals rail hidden while the owner reworks the campaigns (13 Nov 2026). Set SHOW_DEALS to true to bring it back. */}
+      {SHOW_DEALS && !query && <Deals onOpen={openDeal} specials={specials} onOpenItem={openItem} />}
       {sections.length > 0 ? (
         <>
           <CatNav sections={sections} active={active} setActive={setActive} />

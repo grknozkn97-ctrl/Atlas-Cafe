@@ -4,7 +4,7 @@ import Sheet from './Sheet.jsx';
 import { CheckIcon } from './icons.jsx';
 import { RatingLink } from './Top.jsx';
 import { track } from '@/lib/track.js';
-import { MAPS_URL, INSTAGRAM_URL, hours } from '@/data/business.js';
+import { MAPS_URL, INSTAGRAM_URL, hours, closedDates, todayKey } from '@/data/business.js';
 import { useLang, useList, lineInfo } from '@/lib/store.jsx';
 import { LANGS } from '@/data/i18n.js';
 import { allergens, filterAllergens } from '@/data/ingredients.js';
@@ -176,6 +176,7 @@ export function Footer() {
   };
   const todayIdx = new Date().getDay();
   const order = [1, 2, 3, 4, 5, 6, 0];
+  const holidayNow = closedDates.some((d) => d >= todayKey());
   return (
     <footer className="foot">
       <div className="wrap">
@@ -192,6 +193,7 @@ export function Footer() {
             </React.Fragment>
           ))}
         </ul>
+        {holidayNow && <p className="holiday-note">{t.holidayClosed}</p>}
         <div className="foot-links">
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Google Maps</a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{t.follow}</a>
