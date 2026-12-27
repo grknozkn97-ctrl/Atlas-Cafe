@@ -20,7 +20,8 @@ export const hours = [
 // Days the café is closed regardless of the weekday (public holidays and
 // the like), as YYYY-MM-DD in Podgorica time.
 export const closedDates = [
-  '2026-11-13', '2026-11-14', '2026-11-15', // public holiday
+  '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05',
+  '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09', '2027-01-10', // New Year break
 ];
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -58,6 +59,8 @@ export function openState(now = new Date()) {
   if (today && hour < today[0]) return { open: false, opensDay: day, opensAt: today[0], today: true };
   for (let i = 1; i <= 14; i += 1) {
     const h = hoursOn(i);
+    // A weekday name alone would be misleading more than six days ahead.
+    if (h && i > 6) return { open: false };
     if (h) return { open: false, opensDay: (day + i) % 7, opensAt: h[0], today: false, tomorrow: i === 1 };
   }
   return { open: false };

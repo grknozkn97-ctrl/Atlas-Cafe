@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLang } from '@/lib/store.jsx';
 import { LANGS } from '@/data/i18n.js';
-import { MAPS_URL, REVIEW_URL, openState, rating } from '@/data/business.js';
+import { MAPS_URL, REVIEW_URL, closedDates, openState, rating, todayKey } from '@/data/business.js';
 import { CloseIcon, FilterIcon, GlobeIcon, SearchIcon, Star } from './icons.jsx';
 import { isHalloween, isNewYear } from '@/data/theme.js';
 import { season } from '@/data/season.js';
@@ -29,6 +29,7 @@ export default function Top({ query, setQuery, onLang, onFilter, hiddenAllergens
       </div>
 
       <StatusRow />
+      {closedDates.some((d) => d >= todayKey()) && <p className="holiday-note">{t.holidayClosed}</p>}
       {season && (
         <div className="hw-banner">
           <SeasonIcon />
